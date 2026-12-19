@@ -21,9 +21,12 @@ how code is built, tested, shipped, run, and watched.
     pytest
 
 ## Run with Docker
-    docker build -t my-devops-app .
-    docker run -d -p 5000:5000 --name my-devops-app my-devops-app
-    curl http://localhost:5000/health
+
+    docker build -t my-devops-app:1.0 .
+    docker run -d -p 127.0.0.1:8081:5000 --name my-devops-app-local my-devops-app:1.0
+    curl http://localhost:8081/health
+
+The image runs as a non-root user (`appuser`) and starts with gunicorn.
 
 Stop and remove the container:
 
