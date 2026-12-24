@@ -23,8 +23,8 @@ how code is built, tested, shipped, run, and watched.
 ## Run with Docker
 
     docker build -t my-devops-app:1.0 .
-    docker run -d -p 127.0.0.1:8081:5000 --name my-devops-app-local my-devops-app:1.0
-    curl http://localhost:8081/health
+    docker run -d -p 127.0.0.1:9001:5000 --name my-devops-app-local my-devops-app:1.0
+    curl http://localhost:9001/health
 
 The image runs as a non-root user (`appuser`) and starts with gunicorn.
 
